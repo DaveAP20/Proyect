@@ -1,0 +1,733 @@
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ffe6eb,#ffc2d1);
+}
+
+/* EFECTOS GLOBAL */
+#corazones{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:0;
+}
+
+#corazones span{
+position:absolute;
+bottom:-30px;
+animation:flotar 6s linear forwards;
+}
+
+@keyframes flotar{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* PANTALLAS */
+.pantalla{
+text-align:center;
+padding:30px;
+position:relative;
+z-index:1;
+}
+
+.oculto{display:none;}
+
+h1,h2{color:#ff4d6d;}
+
+/* INPUT */
+#login input{
+padding:10px;
+margin:5px;
+border-radius:10px;
+border:none;
+}
+
+/* SOBRE */
+.sobre{
+font-size:40px;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+}
+
+.sobre:hover{
+transform:scale(1.2);
+}
+
+.carta-login{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+animation:abrir 0.4s;
+}
+
+@keyframes abrir{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* GIF */
+.imagen-regalo{
+width:250px;
+border-radius:20px;
+user-select:none;
+-webkit-user-drag:none;
+}
+
+/* BOTON */
+.btn-volver{
+position:absolute;
+top:10px;
+left:10px;
+}
+
+/* REGALOS */
+.contenedor-regalos{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.regalo{
+background:white;
+padding:20px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* GALERIA */
+.galeria-cuadros{
+position:relative;
+height:500px;
+}
+
+.cuadro{
+position:absolute;
+background:white;
+padding:8px;
+border-radius:10px;
+}
+
+.cuadro img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* POSICIONES */
+.cuadro:nth-child(1){top:20px;left:10%;width:180px;height:120px;}
+.cuadro:nth-child(2){top:100px;left:30%;width:140px;height:100px;}
+.cuadro:nth-child(3){top:40px;left:55%;width:200px;height:130px;}
+.cuadro:nth-child(4){top:220px;left:20%;width:150px;height:110px;}
+.cuadro:nth-child(5){top:260px;left:45%;width:190px;height:120px;}
+.cuadro:nth-child(6){top:180px;left:70%;width:140px;height:100px;}
+.cuadro:nth-child(7){top:50px;left:80%;width:130px;height:90px;}
+.cuadro:nth-child(8){top:300px;left:10%;width:160px;height:110px;}
+.cuadro:nth-child(9){top:350px;left:35%;width:140px;height:100px;}
+.cuadro:nth-child(10){top:320px;left:65%;width:180px;height:120px;}
+
+
+
+
+
+/* BURBUJA */
+.cuadro::after{
+content:attr(data-msg);
+position:absolute;
+bottom:110%;
+left:50%;
+transform:translateX(-50%);
+background:#ff4d6d;
+color:white;
+padding:5px;
+border-radius:10px;
+opacity:0;
+}
+.cuadro:hover::after{opacity:1;}
+
+/* CARTA */
+#texto-carta{
+white-space:pre;
+line-height:1.6;
+}
+#texto-carta a{
+color:#ff4d6d;
+font-weight:bold;
+text-decoration:none;
+}
+
+/* MUSICA */
+.contenedor-musica {
+    display: flex;
+    flex-direction: row; /* Fuerza el lado a lado */
+    flex-wrap: wrap;    /* En celulares se pone uno abajo del otro */
+    justify-content: center;
+    align-items: stretch; /* Hace que ambos cuadros tengan la misma altura */
+    gap: 20px;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+/* El cuadro negro para ambos lados */
+.bloque-oscuro {
+    background-color: #1e1e1e; /* El color oscuro de tu imagen */
+    padding: 40px;
+    border-radius: 25px;
+    flex: 1;                /* Ambos ocupan el mismo ancho */
+    min-width: 320px;       /* No se hacen más chicos que esto */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Ajuste del video para que no se salga del cuadro */
+.bloque-oscuro video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* Estilo del Acróstico (Nombre) */
+.acrostico {
+    font-family: 'Courier Prime', monospace;
+    color: white;
+    width: 100%;
+}
+
+.acrostico .linea {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.acrostico .nombre {
+    color: #ff4d6d;
+    font-weight: bold;
+    font-size: 1.3em;
+    padding: 0 5px;
+}
+
+/* Alineación de las partes */
+.acrostico .linea span:nth-child(1) {
+    text-align: right; /* Lo que va antes del nombre se pega a la derecha */
+    white-space: pre;
+}
+
+.acrostico .linea span:nth-child(3) {
+    text-align: left; /* Lo que va después se pega a la izquierda */
+    white-space: pre;
+}
+
+/* Estilo para la columna del nombre */
+.acrostico .nombre {
+    color: #ff4d6d;
+    font-weight: bold;
+    font-size: 1.2em;
+    padding: 0 2px;
+    text-align: center;
+    min-width: 15px; /* Asegura que todas las letras del nombre ocupen el mismo espacio */
+}
+
+.lado {
+    background-color: #1e1e1e !important; /* El color oscuro exacto */
+    padding: 30px;
+    border-radius: 20px;
+    flex: 1;               /* Hace que ambos ocupen el mismo ancho */
+    min-width: 300px;      /* Para que no se compriman demasiado */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.lado:first-child{background:#1e1e1e;}
+
+.letra {
+    font-family: 'Courier Prime', monospace;
+    color: #ffffff; /* Todo el texto de la canción en blanco */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.linea {
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: #ffffff; /* Asegura que la línea sea blanca */
+}
+
+.letra .nombre {
+    color: #ff4d6d;
+    font-weight: bold; /* Opcional: para que resalte más el nombre */
+}
+
+ /*.letra span{color:#ff4d6d;}*/
+
+.lado video {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* LIBRO */
+.portada-libro{
+width:250px;
+border-radius:15px;
+}
+
+.btn-descargar{
+background:#ff4d6d;
+color:white;
+padding:10px 20px;
+border-radius:10px;
+text-decoration:none;
+}
+
+/* NOTA MUSICA */
+.nota-musica {
+    color: #ccc; /* Gris claro para que resalte en el fondo negro */
+    font-size: 0.9em;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* GALERIA */
+.galeria-cuadros{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+}
+
+.foto{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+.cerrar{
+position:absolute;
+top:20px;
+left:20px;
+font-size:30px;
+color:white;
+cursor:pointer;
+}
+
+/* ========================= */
+/* GALERIA POLAROID */
+/* ========================= */
+
+.galeria-polaroid {
+    position: relative;
+    height: 180vh; 
+    display: block;
+    margin-bottom: 50px;
+}
+
+.polaroid {
+position: absolute;
+    background: white;
+    padding: 10px 10px 40px 10px; /* El espacio de abajo es más ancho para el estilo Polaroid */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0; /* Empiezan invisibles para la animación */
+    transform: translateY(-400px) rotate(var(--rot));
+    transition: transform 0.3s ease;
+}
+
+/* Animación de caída suave */
+.caer-animacion {
+    animation: caerEfecto 0.8s ease-out forwards;
+}
+
+@keyframes caerEfecto {
+    0% { transform: translateY(-400px) rotate(var(--rot)); opacity: 0; }
+    100% { transform: translateY(0) rotate(var(--rot)); opacity: 1; }
+}
+
+/* Evitar que giren al pasar el mouse (para no marear) */
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 50;
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+.modal {
+    display: none; /* Se activa con JS */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Clase para mostrar el modal */
+.modal.activo {
+    display: flex !important;
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 80%;
+    border: 10px solid white;
+    border-bottom: 40px solid white; /* Efecto Polaroid Grande */
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px; /* Cambiado a la derecha para que sea más natural */
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* 🔥 CLASE OCULTO */
+.oculto{
+display:none !important;
+}
+
+.galeria-polaroid {
+    position: relative;
+    /* Ajusta este height si sientes que queda mucho o poco espacio al final */
+    height: 180vh; 
+    display: block;
+    margin-bottom: 50px; /* Espacio extra antes del botón */
+}
+
+.contenedor-boton-final {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 60px; /* Espacio al final de la página */
+    position: relative;
+    z-index: 100;
+}
+
+.btn-volver-estilo {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.btn-volver-estilo:hover {
+    background-color: #ff758f;
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.4);
+}
+
+/* Asegúrate de que .pantalla no corte el contenido */
+.pantalla {
+    overflow-y: auto;
+    min-height: 100vh;
+}
+
+/* CLASE UNIVERSAL PARA BOTONES "VOLVER" */
+.btn-romantico {
+    display: inline-block;
+    background-color: #ff4d6d; /* El rosado que usas en el título */
+    color: white !important;
+    border: none;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    margin: 20px 0;
+}
+
+.btn-romantico:hover {
+    background-color: #ff758f;
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.3);
+}
+
+/* Contenedor para centrar el botón si es necesario */
+.seccion-boton {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+
+.img-ajustada {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto hace que la foto llene el espacio sin estirarse */
+    display: block;
+    border-radius: 2px;
+}
+
+.controles-libro {
+    margin-top: 30px;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+/* Ajuste de pantalla para que el libro luzca bien */
+.pantalla {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- ESTILOS DEL LIBRO INTERACTIVO --- */
+.contenedor-libro {
+width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 750px; 
+    margin: 20px 0;
+}
+
+#libro-interactivo {
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background-color: transparent;
+}
+
+.img-libro {
+width: 500px;  /* Debe coincidir con el width del script */
+    height: 700px; /* Debe coincidir con el height del script */
+    object-fit: fill; /* Estira la imagen para que no queden líneas blancas */
+    display: block;
+}
+
+.page {
+width: 100%;
+    height: 100%;
+    background-color: white;
+}
+.page img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Para que no se corte tu diseño original */
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 768px) {
+    .contenedor-libro {
+        height: 500px;
+    }
+}
+
+.controles-libro {
+    margin-top: 20px;
+    padding-bottom: 50px;
+}
+
+/* ========================================= */
+/* SOLO CAMBIOS PARA LA GALERÍA DE FOTOS */
+/* ========================================= */
+
+/* 1. Ajuste de la imagen dentro del cuadro blanco */
+.img-ajustada {
+    width: 100%;
+    height: 250px;      /* Altura de la foto dentro del marco */
+    object-fit: cover;  /* Para que no se estiren las fotos */
+    display: block;
+    border-radius: 2px;
+}
+
+/* 2. El cuadro blanco (Polaroid) */
+.polaroid {
+    position: absolute;
+    background: white;
+    padding: 10px 10px 35px 10px; /* Espacio abajo para el estilo Polaroid */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-radius: 3px;
+    cursor: pointer;
+    z-index: 10;
+    
+    /* Estado inicial para la caída (invisible y arriba) */
+    opacity: 0;
+    transform: translateY(-400px) rotate(var(--rot));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 3. Animación que activa el JavaScript */
+.caer-animacion {
+    animation: caerEfecto 0.8s ease-out forwards;
+}
+
+@keyframes caerEfecto {
+    0% { 
+        transform: translateY(-400px) rotate(var(--rot)); 
+        opacity: 0; 
+    }
+    100% { 
+        transform: translateY(0) rotate(var(--rot)); 
+        opacity: 1; 
+    }
+}
+
+/* 4. Efecto al pasar el mouse por una foto */
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* 5. El Zoom (Modal) - Aseguramos que se vea encima de todo */
+.modal {
+    display: none; /* Se activa con el script.js */
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Por encima de corazones y botones */
+}
+
+.modal img {
+    max-width: 90%;
+    max-height: 80%;
+    border: 10px solid white;
+    border-bottom: 45px solid white; /* Efecto Polaroid en grande */
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* 6. Botón de cerrar (X) */
+.cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 50px;
+    color: white;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+/* ========================================= */
+/* POSICIONES DISPERSAS (OCUPAN TODA LA PANTALLA) */
+/* ========================================= */
+
+/* Primera fila */
+.polaroid:nth-child(1) { top: 5%;  left: 5%;  --rot: -10deg; }
+.polaroid:nth-child(2) { top: 8%;  left: 30%; --rot: 5deg;  }
+.polaroid:nth-child(3) { top: 2%;  left: 55%; --rot: -8deg; }
+.polaroid:nth-child(4) { top: 12%; left: 80%; --rot: 10deg; }
+
+/* Segunda fila */
+.polaroid:nth-child(5) { top: 25%; left: 15%; --rot: -15deg; }
+.polaroid:nth-child(6) { top: 32%; left: 42%; --rot: 7deg;  }
+.polaroid:nth-child(7) { top: 28%; left: 68%; --rot: -12deg; }
+.polaroid:nth-child(8) { top: 38%; left: 88%; --rot: 15deg; }
+
+/* Tercera fila */
+.polaroid:nth-child(9)  { top: 52%; left: 8%;  --rot: -5deg;  }
+.polaroid:nth-child(10) { top: 58%; left: 35%; --rot: 12deg; }
+.polaroid:nth-child(11) { top: 50%; left: 60%; --rot: -9deg; }
+.polaroid:nth-child(12) { top: 62%; left: 82%; --rot: 6deg;  }
+
+/* Cuarta fila */
+.polaroid:nth-child(13) { top: 78%; left: 12%; --rot: -18deg; }
+.polaroid:nth-child(14) { top: 85%; left: 38%; --rot: 10deg; }
+.polaroid:nth-child(15) { top: 75%; left: 65%; --rot: -7deg;  }
+.polaroid:nth-child(16) { top: 88%; left: 85%; --rot: 13deg; }
+
+/* Quinta fila (para el scroll final) */
+.polaroid:nth-child(17) { top: 105%; left: 18%; --rot: -11deg; }
+.polaroid:nth-child(18) { top: 112%; left: 45%; --rot: 8deg;  }
+.polaroid:nth-child(19) { top: 102%; left: 72%; --rot: -14deg; }
+.polaroid:nth-child(20) { top: 118%; left: 88%; --rot: 10deg; }
+
+/* IMPORTANTE: Ajuste del contenedor para que las fotos no se corten */
+.galeria-polaroid {
+    position: relative;
+    width: 100%;
+    height: 180vh; /* Esto da espacio para hacer scroll hacia abajo */
+    margin-top: 50px;
+    padding-bottom: 100px;
+}
+
+/* Tamaño estándar para que todas se vean dentro del marco blanco */
+.polaroid {
+    width: 220px; /* Ajusta este valor si las quieres más grandes o pequeñas */
+}
+
+.img-ajustada {
+    width: 100%;
+    height: 250px; /* Altura de la foto dentro del papel blanco */
+    object-fit: cover;
+    display: block;
+}
+
+#btn-volver-portada {
+margin-top: 20px;
+    z-index: 100;
+    padding: 15px 30px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+@keyframes aparecerSuave {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

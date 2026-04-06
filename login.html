@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- EFECTOS -->
+<div id="corazones"></div>
+
+<!-- LOGIN -->
+<div id="login" class="pantalla">
+
+    <h2>💖 Ingresa tu nombre 💖</h2>
+    <input type="text" id="usuario" placeholder="Nombre">
+
+    <h3>🔐 Ingresa la contraseña</h3>
+    <input type="password" id="password" placeholder="Fecha Especial">
+
+    <br><br>
+    <button onclick="validarLogin()">Entrar 💌</button>
+
+    <!-- SOBRE -->
+    <div class="sobre" onclick="abrirSobre()">📩</div>
+
+    <div id="carta-login" class="carta-login oculto">
+        <p>
+        El usuario es tu nombre más usado <br>
+        y la contraseña es una fecha completa<br>
+        el dia que nos conocimos por primera vez <br>
+        <br>
+        Psdt: al poner la fecha usa los guieones - - 
+        </p>
+        <button onclick="cerrarSobre()">Cerrar</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

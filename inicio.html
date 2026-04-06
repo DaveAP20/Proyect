@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inicio 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="corazones"></div>
+
+<!-- ========================= -->
+<!-- PANTALLA PRINCIPAL -->
+<!-- ========================= -->
+<div id="inicio" class="pantalla">
+
+<button onclick="volverLogin()" class="btn-volver">⬅</button>
+
+<h1>Para ti ❤️</h1>
+
+<video autoplay loop muted playsinline class="imagen-regalo">
+    <source src="img/mymelody (2).mp4" type="video/webm">
+</video>
+
+<div class="contenedor-regalos">
+
+    <!-- RECUERDOS -->
+    <div class="regalo" onclick="location.href='galeria.html'">
+        🎁 <p>Recuerdos</p>
+    </div>
+
+    <!-- CARTA -->
+    <div class="regalo" onclick="location.href='carta.html'">
+        💌 <p>Carta</p>
+    </div>
+
+    <!-- MUSICA -->
+    <div class="regalo" onclick="location.href='musica.html'">
+        🎵 <p>Canción</p>
+    </div>
+
+    <!-- 🔥 LIBRO (ESTO FALTABA) -->
+    <div class="regalo" onclick="location.href='libro.html'">
+        📖 <p>Libro</p>
+    </div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
